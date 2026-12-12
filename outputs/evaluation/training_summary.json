@@ -1,0 +1,66 @@
+{
+    "best_model_by_roc_auc": "XGBoost",
+    "test_metrics": [
+        {
+            "Model": "XGBoost",
+            "Accuracy": 0.9310666666666667,
+            "Precision": 0.4748201438848921,
+            "Recall": 0.29625935162094763,
+            "F1_Score": 0.36486486486486486,
+            "ROC_AUC": 0.8564279870069423
+        },
+        {
+            "Model": "Logistic Regression",
+            "Accuracy": 0.7572,
+            "Precision": 0.18110426483025252,
+            "Recall": 0.7476309226932668,
+            "F1_Score": 0.29157751410231475,
+            "ROC_AUC": 0.8278649687622345
+        }
+    ],
+    "cross_validation": [
+        {
+            "Model": "XGBoost",
+            "accuracy_mean": 0.9314083333333334,
+            "accuracy_std": 0.0009333333333333412,
+            "precision_mean": 0.478153090232154,
+            "precision_std": 0.01132869933977008,
+            "recall_mean": 0.2818849294209958,
+            "recall_std": 0.0030522622754688856,
+            "f1_mean": 0.3545948110170921,
+            "f1_std": 0.0024605968632371747,
+            "roc_auc_mean": 0.8514300449660551,
+            "roc_auc_std": 0.0035264319761191924
+        },
+        {
+            "Model": "Logistic Regression",
+            "accuracy_mean": 0.7575333333333334,
+            "accuracy_std": 0.0015810070630244942,
+            "precision_mean": 0.17884145596926132,
+            "precision_std": 0.0022098409916137107,
+            "recall_mean": 0.7315793848711555,
+            "recall_std": 0.010449456427727715,
+            "f1_mean": 0.28741845209162475,
+            "f1_std": 0.0035916084220131888,
+            "roc_auc_mean": 0.8186070811929426,
+            "roc_auc_std": 0.006671851400198866
+        }
+    ],
+    "feature_names": [
+        "RevolvingUtilizationOfUnsecuredLines",
+        "age",
+        "NumberOfTime30-59DaysPastDueNotWorse",
+        "DebtRatio",
+        "MonthlyIncome",
+        "NumberOfOpenCreditLinesAndLoans",
+        "NumberOfTimes90DaysLate",
+        "NumberRealEstateLoansOrLines",
+        "NumberOfTime60-89DaysPastDueNotWorse",
+        "NumberOfDependents",
+        "income_to_debt_ratio",
+        "utilization_per_line",
+        "total_late_payments",
+        "age_squared",
+        "income_per_age"
+    ]
+}

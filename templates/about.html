@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About | FinScore AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">FinScore AI</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/predict">Credit Prediction</a>
+        <a href="/batch">Batch Prediction</a>
+        <a href="/about" class="active">About</a>
+    </div>
+</nav>
+
+<header class="about-hero">
+    <div class="about-hero-content">
+        <span class="page-tag">PROJECT OVERVIEW</span>
+
+        <h1>Intelligent Financial Health
+            <span>& Credit Scoring System</span>
+        </h1>
+
+        <p>
+            Using machine learning to analyze borrower financial
+            information and estimate credit default risk.
+        </p>
+
+        <div class="about-hero-tag">
+            MACHINE LEARNING | FINANCIAL RISK ANALYSIS
+        </div>
+    </div>
+</header>
+
+<main class="about-main">
+
+    <!-- Project Objective -->
+
+    <section class="about-intro-card">
+
+        <div class="about-section-label">01 — INTRODUCTION</div>
+
+        <h2>Project Objective</h2>
+
+        <p>
+            The Intelligent Financial Health and Credit Scoring System
+            is a machine learning-based application designed to analyze
+            borrower financial information and estimate the probability
+            of serious delinquency within the next two years.
+        </p>
+
+        <p>
+            The system identifies financial risk patterns using
+            classification algorithms and categorizes borrowers
+            into different credit risk levels.
+        </p>
+
+        <div class="objective-highlight">
+            <span class="objective-icon">◎</span>
+            <div>
+                <strong>Our Goal</strong>
+                <p>
+                    Make credit risk analysis faster, more consistent
+                    and data-driven through machine learning.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Dataset -->
+
+    <section class="about-content-card">
+
+        <div class="about-section-label">02 — DATASET</div>
+
+        <h2>Dataset Information</h2>
+
+        <p>
+            This project uses the Give Me Some Credit dataset,
+            originally made available through a Kaggle competition.
+        </p>
+
+        <div class="stats-grid modern-stats">
+
+            <div class="stat-box">
+                <span class="stat-icon">▦</span>
+                <h3>150,000</h3>
+                <p>Original Records</p>
+            </div>
+
+            <div class="stat-box">
+                <span class="stat-icon">⌘</span>
+                <h3>10</h3>
+                <p>Input Features</p>
+            </div>
+
+            <div class="stat-box">
+                <span class="stat-icon">◉</span>
+                <h3>2</h3>
+                <p>Target Classes</p>
+            </div>
+
+        </div>
+
+        <div class="target-info">
+
+            <h3>Target Variable: SeriousDlqin2yrs</h3>
+
+            <div class="target-row">
+                <span class="target-zero">0</span>
+                <p>No serious delinquency within two years</p>
+            </div>
+
+            <div class="target-row">
+                <span class="target-one">1</span>
+                <p>Serious delinquency within two years</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Algorithms -->
+
+    <section class="about-content-card">
+
+        <div class="about-section-label">03 — MODEL DEVELOPMENT</div>
+
+        <h2>Machine Learning Algorithms</h2>
+
+        <p>
+            Two classification algorithms were considered and
+            evaluated during model development.
+        </p>
+
+        <div class="algorithm-grid modern-algorithm-grid">
+
+            <div class="algorithm-item">
+                <div class="algorithm-number">01</div>
+                <h3>XGBoost Classifier</h3>
+
+                <p>
+                    A gradient boosting algorithm that builds
+                    decision trees sequentially to identify
+                    complex patterns in borrower financial data.
+                </p>
+
+                <span class="algorithm-tag">Final Selected Model</span>
+            </div>
+
+            <div class="algorithm-item">
+                <div class="algorithm-number">02</div>
+                <h3>Logistic Regression</h3>
+
+                <p>
+                    A statistical classification algorithm used
+                    as a baseline model to estimate the probability
+                    of credit default.
+                </p>
+
+                <span class="algorithm-tag secondary-tag">Baseline Model</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Technologies -->
+
+    <section class="about-content-card">
+
+        <div class="about-section-label">04 — TECHNOLOGY STACK</div>
+
+        <h2>Technologies Used</h2>
+
+        <p>
+            The project combines Python-based data science tools
+            with a Flask web application.
+        </p>
+
+        <div class="tech-list modern-tech-list">
+            <span>Python</span>
+            <span>Pandas</span>
+            <span>NumPy</span>
+            <span>Scikit-learn</span>
+            <span>XGBoost</span>
+            <span>Imbalanced-learn</span>
+            <span>Matplotlib</span>
+            <span>Seaborn</span>
+            <span>Flask</span>
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>Jupyter Notebook</span>
+        </div>
+
+    </section>
+
+    <!-- Workflow -->
+
+    <section class="about-content-card">
+
+        <div class="about-section-label">05 — DEVELOPMENT PROCESS</div>
+
+        <h2>Project Workflow</h2>
+
+        <p>
+            The system follows a structured machine learning
+            development process.
+        </p>
+
+        <div class="about-timeline">
+
+            <div class="timeline-item">
+                <span>01</span>
+                <div>
+                    <h3>Dataset Collection</h3>
+                    <p>Collect borrower financial information.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span>02</span>
+                <div>
+                    <h3>Data Cleaning and Preprocessing</h3>
+                    <p>Handle missing values and outliers.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span>03</span>
+                <div>
+                    <h3>Exploratory Data Analysis</h3>
+                    <p>Understand patterns and relationships in the dataset.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span>04</span>
+                <div>
+                    <h3>Feature Engineering</h3>
+                    <p>Create additional features for model training.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span>05</span>
+                <div>
+                    <h3>Class Imbalance Handling</h3>
+                    <p>Apply SMOTE within cross-validation training folds.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span>06</span>
+                <div>
+                    <h3>Model Training</h3>
+                    <p>Train and compare classification algorithms.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span>07</span>
+                <div>
+                    <h3>Model Evaluation</h3>
+                    <p>Evaluate performance and optimize the decision threshold.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span>08</span>
+                <div>
+                    <h3>Flask Web Application</h3>
+                    <p>Integrate the trained model for individual and batch predictions.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Features -->
+
+    <section class="about-content-card">
+
+        <div class="about-section-label">06 — APPLICATION CAPABILITIES</div>
+
+        <h2>System Features</h2>
+
+        <div class="about-feature-grid">
+
+            <div class="about-feature">
+                <span>01</span>
+                <h3>Individual Prediction</h3>
+                <p>Analyze one borrower's financial details.</p>
+            </div>
+
+            <div class="about-feature">
+                <span>02</span>
+                <h3>Batch Prediction</h3>
+                <p>Analyze multiple borrower records using CSV upload.</p>
+            </div>
+
+            <div class="about-feature">
+                <span>03</span>
+                <h3>Risk Classification</h3>
+                <p>Display predicted default probability and risk category.</p>
+            </div>
+
+            <div class="about-feature">
+                <span>04</span>
+                <h3>Result Download</h3>
+                <p>Download batch prediction results as a CSV file.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Disclaimer -->
+
+    <section class="about-disclaimer">
+
+        <span>PROJECT PURPOSE</span>
+
+        <h2>Built for Learning and Demonstration</h2>
+
+        <p>
+            This project demonstrates the application of machine
+            learning techniques in financial risk analysis.
+            Predictions are estimates based on historical data
+            and should not be treated as actual financial,
+            lending or credit approval decisions.
+        </p>
+
+    </section>
+
+</main>
+
+<footer class="modern-footer">
+    <h3>FinScore AI</h3>
+    <p>Intelligent Financial Health and Credit Scoring System</p>
+    <p>Machine Learning Project | XGBoost</p>
+</footer>
+
+</body>
+</html>

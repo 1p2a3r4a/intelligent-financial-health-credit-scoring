@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batch Prediction | FinScore AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">FinScore AI</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/predict">Credit Prediction</a>
+        <a href="/batch" class="active">Batch Prediction</a>
+        <a href="/about">About</a>
+    </div>
+</nav>
+
+<header class="batch-hero">
+    <div class="batch-hero-content">
+        <span class="page-tag">MULTIPLE BORROWER ANALYSIS</span>
+        <h1>Batch Credit Risk Prediction</h1>
+        <p>
+            Analyze multiple borrower records at once using
+            our intelligent machine learning system.
+        </p>
+    </div>
+</header>
+
+<main class="batch-main">
+
+    {% if error %}
+    <div class="error-message">
+        <strong>Upload Error:</strong> {{ error }}
+    </div>
+    {% endif %}
+
+    {% if success %}
+    <div class="success-message">
+        <strong>✓ Analysis Completed</strong>
+        <p>{{ success }}</p>
+    </div>
+    {% endif %}
+
+    <div class="batch-layout">
+
+        <section class="upload-card">
+
+            <div class="upload-icon">CSV</div>
+
+            <h2>Upload Borrower Dataset</h2>
+
+            <p class="upload-description">
+                Select a CSV file containing borrower financial
+                information to generate predictions.
+            </p>
+
+            <form action="/batch"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <label for="file" class="drop-area">
+
+                    <span class="upload-symbol">↑</span>
+
+                    <strong>Choose your CSV file</strong>
+
+                    <span>Browse files from your computer</span>
+
+                    <small>Accepted format: .csv</small>
+
+                    <input type="file"
+                           id="file"
+                           name="file"
+                           accept=".csv"
+                           required>
+
+                </label>
+
+                <button type="submit" class="analyze-button batch-button">
+                    Analyze Dataset <span>→</span>
+                </button>
+
+            </form>
+
+        </section>
+
+        <aside class="batch-info-card">
+
+            <h2>How It Works</h2>
+
+            <div class="workflow-step">
+                <span>01</span>
+                <div>
+                    <h3>Upload Dataset</h3>
+                    <p>Select your borrower CSV file.</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <span>02</span>
+                <div>
+                    <h3>Process Records</h3>
+                    <p>The system prepares the financial information.</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <span>03</span>
+                <div>
+                    <h3>Generate Predictions</h3>
+                    <p>XGBoost evaluates each borrower record.</p>
+                </div>
+            </div>
+
+            <div class="workflow-step">
+                <span>04</span>
+                <div>
+                    <h3>Download Results</h3>
+                    <p>View and download the prediction report.</p>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <section class="requirements-card">
+
+        <div class="requirements-heading">
+            <div>
+                <span class="section-label">DATA REQUIREMENTS</span>
+                <h2>Required CSV Columns</h2>
+                <p>
+                    Your dataset must contain all 10 input features
+                    with these exact column names.
+                </p>
+            </div>
+
+            <div class="column-count">10 Features</div>
+        </div>
+
+        <div class="column-list">
+
+            <code>RevolvingUtilizationOfUnsecuredLines</code>
+            <code>age</code>
+            <code>NumberOfTime30-59DaysPastDueNotWorse</code>
+            <code>DebtRatio</code>
+            <code>MonthlyIncome</code>
+            <code>NumberOfOpenCreditLinesAndLoans</code>
+            <code>NumberOfTimes90DaysLate</code>
+            <code>NumberRealEstateLoansOrLines</code>
+            <code>NumberOfTime60-89DaysPastDueNotWorse</code>
+            <code>NumberOfDependents</code>
+
+        </div>
+
+        <div class="requirements-note">
+            <strong>Important:</strong>
+            Use numerical values. Do not include the target columns
+            <code>SeriousDlqin2yrs</code> or <code>default_binary</code>.
+        </div>
+
+    </section>
+
+    {% if results %}
+
+    <section class="batch-results">
+
+        <div class="results-heading">
+            <div>
+                <span class="section-label">ANALYSIS REPORT</span>
+                <h2>Batch Prediction Results</h2>
+                <p>Prediction output for your uploaded borrower records.</p>
+            </div>
+
+            <div class="result-count">
+                <strong>{{ results|length }}</strong>
+                <span>Displayed Records</span>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        {% for column in results[0].keys() %}
+                        <th>{{ column }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for row in results %}
+                    <tr>
+                        {% for value in row.values() %}
+                        <td>{{ value }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <p class="table-note">
+            The page displays up to 100 records. The downloaded CSV
+            contains the complete batch prediction output.
+        </p>
+
+        {% if download_url %}
+        <a href="{{ download_url }}" class="download-button">
+            ↓ Download Complete Prediction Report
+        </a>
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+<footer class="modern-footer">
+    <h3>FinScore AI</h3>
+    <p>Intelligent Financial Health and Credit Scoring System</p>
+    <p>Machine Learning Project | XGBoost</p>
+</footer>
+
+</body>
+</html>

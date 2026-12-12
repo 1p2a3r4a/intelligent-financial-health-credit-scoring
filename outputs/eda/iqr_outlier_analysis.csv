@@ -1,0 +1,11 @@
+Feature,Q1,Q3,IQR,Lower_Limit,Upper_Limit,Lower_Outliers,Upper_Outliers,Total_Outliers,Outlier_Percentage
+RevolvingUtilizationOfUnsecuredLines,0.029592916,0.557831867,0.528238951,-0.7627655104999999,1.3501902934999999,0,617,617,0.51
+age,41.0,63.0,22.0,8.0,96.0,1,36,37,0.03
+NumberOfTime30-59DaysPastDueNotWorse,0.0,0.0,0.0,0.0,0.0,0,19206,19206,16.0
+DebtRatio,0.17533032425,0.860833178,0.6855028537500001,-0.8529239563750002,1.8890874586250002,0,24938,24938,20.78
+MonthlyIncome,3400.0,8238.0,4838.0,-3857.0,15495.0,0,3971,3971,3.31
+NumberOfOpenCreditLinesAndLoans,5.0,11.0,6.0,-4.0,20.0,0,3195,3195,2.66
+NumberOfTimes90DaysLate,0.0,0.0,0.0,0.0,0.0,0,6706,6706,5.59
+NumberRealEstateLoansOrLines,0.0,2.0,2.0,-3.0,5.0,0,626,626,0.52
+NumberOfTime60-89DaysPastDueNotWorse,0.0,0.0,0.0,0.0,0.0,0,6119,6119,5.1
+NumberOfDependents,0.0,1.0,1.0,-1.5,2.5,0,10660,10660,8.88

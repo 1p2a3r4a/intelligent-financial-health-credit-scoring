@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Credit Assessment Result | FinScore AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">FinScore AI</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/predict">Credit Prediction</a>
+        <a href="/batch">Batch Prediction</a>
+        <a href="/about">About</a>
+    </div>
+</nav>
+
+<header class="result-hero">
+    <div class="result-hero-content">
+        <span class="page-tag">MACHINE LEARNING ASSESSMENT</span>
+        <h1>Credit Risk Assessment</h1>
+        <p>Your borrower risk prediction report</p>
+    </div>
+</header>
+
+<main class="result-main">
+
+    <section class="result-card">
+
+        <!-- Risk Summary -->
+
+        <div class="result-top">
+            <div>
+                <span class="result-label">PREDICTED RISK LEVEL</span>
+
+                <h2 class="risk-value
+                    {% if risk_level == 'High' %}high-risk
+                    {% elif risk_level == 'Medium' %}medium-risk
+                    {% else %}low-risk{% endif %}">
+                    {{ risk_level }} Risk
+                </h2>
+
+                <p class="risk-description">
+                    {% if risk_level == 'High' %}
+                        Higher estimated default risk
+                    {% elif risk_level == 'Medium' %}
+                        Moderate estimated default risk
+                    {% else %}
+                        Lower estimated default risk
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="risk-symbol
+                {% if risk_level == 'High' %}risk-symbol-high
+                {% elif risk_level == 'Medium' %}risk-symbol-medium
+                {% else %}risk-symbol-low{% endif %}">
+
+                {% if risk_level == 'High' %}
+                    !
+                {% elif risk_level == 'Medium' %}
+                    !
+                {% else %}
+                    ✓
+                {% endif %}
+
+            </div>
+        </div>
+
+        <!-- Probability -->
+
+        <div class="probability-box">
+
+            <div class="probability-heading">
+                <div>
+                    <span class="result-label">ESTIMATED DEFAULT PROBABILITY</span>
+                    <h2>{{ "%.2f"|format(probability * 100) }}%</h2>
+                </div>
+
+                <span class="probability-caption">Model Estimate</span>
+            </div>
+
+            <div class="progress-bar">
+                <progress
+                    class="probability-progress"
+                    value="{{ probability * 100 }}"
+                    max="100">
+                </progress>
+            </div>
+
+            <div class="progress-labels">
+                <span>0%</span>
+                <span>50%</span>
+                <span>100%</span>
+            </div>
+
+        </div>
+
+        <!-- Prediction Explanation -->
+
+        <div class="prediction-status
+            {% if risk_level == 'High' %}status-high
+            {% else %}status-low{% endif %}">
+
+            {% if risk_level == 'High' %}
+
+                <h3>Higher Default Risk Identified</h3>
+                <p>
+                    The model estimates a high level of default risk
+                    for this borrower within the next two years.
+                </p>
+
+            {% elif risk_level == 'Medium' %}
+
+                <h3>Moderate Default Risk Identified</h3>
+                <p>
+                    The model estimates a moderate level of default risk
+                    for this borrower within the next two years.
+                </p>
+
+            {% else %}
+
+                <h3>Lower Default Risk Predicted</h3>
+                <p>
+                    The model estimates a low level of default risk
+                    for this borrower within the next two years.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Important Features -->
+
+        <div class="factors-section">
+
+            <div class="factors-heading">
+                <div>
+                    <span class="result-label">MODEL INSIGHTS</span>
+                    <h3>Important Model Features</h3>
+                </div>
+
+                <span class="feature-count">TOP FEATURES</span>
+            </div>
+
+            <p class="factors-description">
+                These are the model's globally important features.
+                They are not a personalized explanation of this
+                individual prediction.
+            </p>
+
+            {% if top_features %}
+
+                <ul class="factor-list">
+
+                    {% for feature in top_features %}
+
+                    <li>
+                        <span class="factor-name">
+                            {{ feature.name }}
+                        </span>
+
+                        <strong>
+                            {{ "%.4f"|format(feature.importance) }}
+                        </strong>
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p>Feature importance information is unavailable.</p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Disclaimer -->
+
+        <div class="result-disclaimer">
+
+            <strong>Important Disclaimer</strong>
+
+            <p>
+                This prediction is generated by a machine learning
+                model for educational and project demonstration
+                purposes. It should not be used as the sole basis
+                for real lending or financial decisions.
+            </p>
+
+        </div>
+
+        <!-- Buttons -->
+
+        <div class="result-buttons">
+
+            <a href="/predict" class="result-primary-button">
+                + New Prediction
+            </a>
+
+            <a href="/" class="result-secondary-button">
+                Back to Home
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="modern-footer">
+    <h3>FinScore AI</h3>
+    <p>Intelligent Financial Health and Credit Scoring System</p>
+    <p>Machine Learning Project | XGBoost</p>
+</footer>
+
+</body>
+</html>

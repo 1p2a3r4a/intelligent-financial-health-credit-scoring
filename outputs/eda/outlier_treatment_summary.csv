@@ -1,0 +1,4 @@
+Feature,Lower_Limit,Upper_Limit,Training_Values_Capped,Testing_Values_Capped
+RevolvingUtilizationOfUnsecuredLines,-0.7627655104999999,1.3501902934999999,617,148
+DebtRatio,-0.8529239563750002,1.8890874586250002,24938,6388
+MonthlyIncome,-1350.0,12650.0,7294,1847

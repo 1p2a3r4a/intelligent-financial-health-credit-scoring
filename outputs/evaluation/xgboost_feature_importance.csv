@@ -1,0 +1,16 @@
+Feature,Importance
+total_late_payments,0.43936566
+NumberOfTimes90DaysLate,0.1061189
+NumberOfOpenCreditLinesAndLoans,0.08321129
+NumberOfTime30-59DaysPastDueNotWorse,0.06800497
+NumberOfTime60-89DaysPastDueNotWorse,0.055767365
+RevolvingUtilizationOfUnsecuredLines,0.05077482
+age_squared,0.04376883
+NumberRealEstateLoansOrLines,0.03718688
+age,0.03135236
+NumberOfDependents,0.026904847
+utilization_per_line,0.024012422
+DebtRatio,0.011411441
+MonthlyIncome,0.009480663
+income_to_debt_ratio,0.0064351787
+income_per_age,0.0062043797

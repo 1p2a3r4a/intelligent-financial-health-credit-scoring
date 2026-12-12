@@ -1,0 +1,16 @@
+,Correlation
+RevolvingUtilizationOfUnsecuredLines,0.28339787703544966
+NumberOfTime30-59DaysPastDueNotWorse,0.12501166600955957
+NumberOfTimes90DaysLate,0.11713056449303327
+total_late_payments,0.1153158291631755
+age,-0.11233586947305214
+age_squared,-0.11010231192762628
+NumberOfTime60-89DaysPastDueNotWorse,0.10229443783312737
+utilization_per_line,0.09015947736338789
+MonthlyIncome,-0.05522028995349203
+NumberOfDependents,0.046580202982563504
+NumberOfOpenCreditLinesAndLoans,-0.03265361938760074
+income_to_debt_ratio,-0.028718905000077774
+NumberRealEstateLoansOrLines,-0.007559954264504238
+DebtRatio,0.002336368662023883
+income_per_age,-0.0012851143400320335

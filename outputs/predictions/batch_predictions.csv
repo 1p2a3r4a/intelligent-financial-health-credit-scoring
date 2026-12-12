@@ -1,0 +1,6 @@
+RevolvingUtilizationOfUnsecuredLines,age,NumberOfTime30-59DaysPastDueNotWorse,DebtRatio,MonthlyIncome,NumberOfOpenCreditLinesAndLoans,NumberOfTimes90DaysLate,NumberRealEstateLoansOrLines,NumberOfTime60-89DaysPastDueNotWorse,NumberOfDependents,Default_Probability,Predicted_Default,Risk_Level
+0.35,35,0,0.25,50000,5,0,1,0,1,0.0332,0,Low
+0.95,25,2,0.65,18000,3,1,0,1,2,0.5227,1,High
+0.15,50,0,0.2,80000,8,0,2,0,0,0.0137,0,Low
+0.75,42,1,0.45,35000,6,0,1,0,2,0.1713,0,Medium
+0.05,60,0,0.15,90000,10,0,3,0,1,0.0243,0,Low

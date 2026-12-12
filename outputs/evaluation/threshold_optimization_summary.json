@@ -1,0 +1,19 @@
+{
+    "model_name": "XGBoost",
+    "selected_threshold": 0.35,
+    "validation_roc_auc": 0.8489304428026203,
+    "validation_accuracy": 0.9172916666666666,
+    "validation_precision": 0.39398998330550916,
+    "validation_recall": 0.44139650872817954,
+    "validation_f1": 0.4163481329020876,
+    "confusion_matrix": [
+        [
+            21307,
+            1089
+        ],
+        [
+            896,
+            708
+        ]
+    ]
+}
